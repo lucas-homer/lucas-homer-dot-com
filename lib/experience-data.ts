@@ -46,7 +46,116 @@ export const courses: CourseItem[] = [
   },
 ];
 
+export interface CompanyGroupInfo {
+  company: string;
+  description?: string;
+}
+
+export const companyGroups: Record<string, CompanyGroupInfo> = {
+  rostr: {
+    company: "ROSTR",
+    description:
+      "Music-industry data and intelligence startup. First engineering hire, promoted from Senior to Staff.",
+  },
+  selectquote: {
+    company: "SelectQuote Insurance Services",
+    description:
+      "National insurance company. ~25-engineer org alongside dedicated DevOps, data, UX, product, and business analyst teams.",
+  },
+};
+
 export const experience: Role[] = [
+  {
+    id: "rostr-staff",
+    title: "Staff Software Engineer & Lead of Product Engineering",
+    company: "ROSTR",
+    dates: "Sep 2025 – Present",
+    navLabel: "ROSTR",
+    group: "rostr",
+    category: "professional",
+    bullets: [
+      "Lead product engineering under the CTO, hands-on across web, iOS, backend, and infrastructure; manage and mentor one engineer, and interviewed and onboarded two more",
+      "Led the team's shift to agent-first development: adopted agents first, became the team's top contributor, then moved the whole team over",
+      "Built an agent delivery pipeline that scales my own output: agents implement issues on sandboxed cloud VMs and verify changes in preview environments, and agent traces feed self-improvement cycles",
+      "Co-built and launched ROSTR's first production MCP server, so customers' AI assistants can query ROSTR data directly: designed the tools, OAuth, per-user and team quotas, and in-tool feedback on top of the partner API's authorization layer, and ran the rollout",
+      "Led the web platform rewrite from architecture through launch on Expo and React Native for Web; web and iOS are two apps in one monorepo sharing a stack and design system",
+      "Grew the iOS app into the company's first self-serve revenue funnel: native sign-up, in-app trials and purchases, and the Ruby subscription backend",
+    ],
+    tags: [
+      "Technical Leadership",
+      "Agentic Development",
+      "MCP",
+      "TypeScript",
+      "React Native",
+      "Expo",
+      "Ruby",
+    ],
+  },
+  {
+    id: "rostr-senior",
+    title: "Senior Software Engineer",
+    company: "ROSTR",
+    dates: "Sep 2023 – Sep 2025",
+    navLabel: "ROSTR Senior",
+    group: "rostr",
+    category: "professional",
+    bullets: [
+      "Joined as the first engineering hire after the CTO and co-founder",
+      "Built and shipped the company's first iOS app as sole engineer, from MVP through App Store releases, on React Native and Expo",
+      "Built a HashiCorp Vault cluster on GKE (Terraform, Helm, least-privilege RBAC) with OIDC-based authentication, wired into CI/CD to end secrets sprawl",
+      "Modernized CI/CD on GitHub Actions with end-to-end suites in Maestro (iOS) and Playwright (web)",
+    ],
+    tags: [
+      "Full-Stack Development",
+      "React Native",
+      "Google Cloud Platform",
+      "Kubernetes",
+      "Terraform",
+      "GitHub Actions",
+    ],
+  },
+  {
+    id: "docketclock",
+    title: "Creator & Developer",
+    company: "DocketClock",
+    dates: "Jun 2026 – Present",
+    navLabel: "DocketClock",
+    category: "personal",
+    bullets: [
+      "Tracks federal public-comment deadlines: ingests Federal Register and Regulations.gov notices, which often conflict, and reconciles them into confidence-scored comment windows over an append-only observation log",
+      "A deterministic rules engine links extensions, corrections, reopenings, and withdrawals across notices; a narrowly scoped LLM adjudicator decides only the borderline links, with verdict caching and call budgets",
+      "Gold-corpus eval suite of 50 human-reviewed notice pairs, gated in CI; a 10-model comparison moved production to a smaller model that scored higher (98% vs 96%) at about a quarter of the latency",
+      "A post-close accuracy loop grades every published deadline after its comment period ends, with paging alerts and a dead-man's switch",
+      "Structured logs, metrics, dashboards, and LLM tracing (Langfuse, OpenTelemetry GenAI spans) throughout",
+      "Started self-hosted on Kubernetes with GitOps (Argo CD, CloudNativePG, Vault, point-in-time backups, rehearsed restore drills), then moved to Cloudflare Containers and Neon Postgres, declared in code with Alchemy",
+      "Built agent-first: coding agents implement components against a frozen shared contract, and a separate adversarial agent tries to break each one before it merges",
+    ],
+    tags: [
+      "TypeScript",
+      "LLM Evals",
+      "LLM Observability",
+      "Effect",
+      "Postgres",
+      "Kubernetes",
+      "Cloudflare",
+    ],
+    links: [{ label: "GitHub", url: "https://github.com/lucas-homer/yokel" }],
+  },
+  {
+    id: "lontano",
+    title: "Creator & Developer",
+    company: "Lontano",
+    dates: "Oct 2026 – Present",
+    navLabel: "Lontano",
+    category: "personal",
+    bullets: [
+      "Personal agentic development platform that scales my own output across projects",
+      "Labeling a GitHub or Linear issue starts a local orchestrator agent that handles intake and owner approval, then dispatches the work to sandboxed cloud VMs for implementation, testing, and verification",
+      "Agents verify every change in preview environments before it reaches review, and agent traces feed self-improvement cycles",
+      "Ships continuously: dozens of releases since October",
+    ],
+    tags: ["Agents", "Agent Verification", "TypeScript", "Cloud VMs"],
+  },
   {
     id: "chefdeparty",
     title: "Creator & Developer",
@@ -77,26 +186,6 @@ export const experience: Role[] = [
     ],
   },
   {
-    id: "rostr",
-    title: "Staff Software Engineer",
-    company: "ROSTR",
-    dates: "Sep 2023 – Present",
-    navLabel: "ROSTR",
-    category: "professional",
-    bullets: [
-      "Designed and delivered the company's first iOS app and a new web platform, consolidating two products into one cross-platform codebase using Expo, React Native, and Tamagui.",
-      "Modernized CI/CD pipelines with GitHub Actions and automated end-to-end testing using Maestro (iOS) and Playwright (web)",
-      "Eliminated secrets sprawl and enhanced security by implementing HashiCorp Vault solution (GKE, Terraform, Helm) with OIDC-based authentication",
-    ],
-    tags: [
-      "Full-Stack Development",
-      "TypeScript",
-      "Google Cloud Platform",
-      "React Native",
-      "Kubernetes",
-    ],
-  },
-  {
     id: "optum",
     title: "Lead Software Engineer",
     company: "Optum",
@@ -104,9 +193,9 @@ export const experience: Role[] = [
     navLabel: "Optum",
     category: "professional",
     bullets: [
-      "Technical lead on team of 6 product engineers building multiple Next.js apps and GraphQL APIs for UnitedHealthCare's member portal",
+      "Technical lead for 6 product engineers on the UnitedHealthcare Medicare benefits portal (Next.js, React Native, GraphQL): high traffic, regulated, and reliability-critical",
       "Maintained high stability, availability, and ultimately NPS scores, with automated tests using Playwright, Testing Library, and Jest",
-      "Adapted to the team's needs and quickly learned CI/CD and cloud tools like GitHub Actions, Kubernetes (AWS EKS), Helm, OpenLens, and Datadog",
+      "Served as the team's DevOps lead, picking up GitHub Actions, Kubernetes (AWS EKS), Helm, and observability with Datadog and Splunk",
       "Mentored other engineers through 1:1s, pair programming, code reviews, and writing documentation",
       "Implemented feature flag and canary release systems with LaunchDarkly and Argo Rollouts to increase rate and stability of production releases",
     ],
@@ -139,9 +228,9 @@ export const experience: Role[] = [
     group: "selectquote",
     category: "professional",
     bullets: [
-      "Led team building a reusable and configurable admin dashboard application, streamlining development resources and shipping more features across all lines of business",
+      "Architected a multi-tenant admin dashboard platform (Next.js, Node.js, MariaDB, AWS) that replaced separate per-team dashboards with one configurable codebase, so every line of business shipped features faster",
       "Worked with stakeholders across lines of business to translate business problems into technical requirements",
-      "Managed 7 engineers, including regular 1:1s, code-reviews, and performance evaluations",
+      "Managed 7 TypeScript engineers, including regular 1:1s, code reviews, and performance evaluations",
     ],
     tags: ["REST APIs", "TypeScript", "Node.js", "AWS", "Next.js"],
   },
@@ -154,7 +243,7 @@ export const experience: Role[] = [
     group: "selectquote",
     category: "professional",
     bullets: [
-      "Developed and maintained shared libraries including design system, form abstractions, and custom React hooks",
+      "Built shared design tokens and a React component library adopted across frontend teams, plus form abstractions and custom hooks",
       "Championed frontend chapter's adoption of TypeScript, React-Query, and Next.js through knowledge-transfer talks, writing documentation, and code review feedback",
     ],
     tags: ["REST APIs", "TypeScript", "Storybook", "GitHub", "Next.js"],
@@ -192,7 +281,7 @@ export const experience: Role[] = [
     navLabel: "Epiq",
     category: "professional",
     bullets: [
-      "Shipped UI and RESTful API features to production for leading e-Discovery ingestion and analysis product",
+      "Shipped React and C#/.NET features to production on the interface that manages data ingestion and processing for a leading e-Discovery platform",
       "Quickly learned new languages and frameworks (C#, .NET) to become valuable contributor to software team",
     ],
     tags: ["JavaScript", "React", "Node.js", "C#", "MSSQL"],
@@ -217,6 +306,19 @@ export const experience: Role[] = [
     bullets: [
       "Worked primarily on the firm's Fair Labor and Standards Act litigation against DIRECTV, managing the third party production practice for hundreds of individual FLSA cases in over 35 federal courts",
       "Worked directly with collective action and individual case plaintiffs across the country, conducting interviews, explaining the law, overseeing production efforts, and drafting discovery pleadings",
+      "Drafted briefs and motions at the discovery stage and prepared witnesses, both clients and defense witnesses, for depositions",
+    ],
+    tags: [],
+  },
+  {
+    id: "hodges",
+    title: "Attorney",
+    company: "Hodges Law Chartered",
+    dates: "Dec 2014 – Jun 2015",
+    navLabel: "Hodges Law",
+    category: "professional",
+    bullets: [
+      "Represented plaintiffs in mass-tort product liability litigation against transvaginal mesh manufacturers: client relations, discovery, document review, interrogatories, and motions",
     ],
     tags: [],
   },

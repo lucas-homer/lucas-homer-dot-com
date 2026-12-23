@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { experience, courses } from "@/lib/experience-data";
+import { experience, courses, companyGroups } from "@/lib/experience-data";
 import { RoleCard } from "@/components/role-card";
 import { CompanyGroup } from "@/components/company-group";
 import { CoursesCard } from "@/components/courses-card";
@@ -17,82 +17,50 @@ interface Section {
   node: React.ReactNode;
 }
 
+const COURSES_AFTER_ROLE_ID = "chefdeparty";
+
 function buildSections(): Section[] {
   const sections: Section[] = [];
-  let sqInserted = false;
-
-  const rostrRole = experience.find((r) => r.id === "rostr");
-  const selectQuoteRoles = experience.filter((r) => r.group === "selectquote");
-
-  const chefdepartyRole = experience.find((r) => r.id === "chefdeparty");
-
-  // ROSTR first
-  if (rostrRole) {
-    sections.push({
-      id: rostrRole.id,
-      navLabel: rostrRole.navLabel,
-      category: rostrRole.category,
-      node: (
-        <div key={rostrRole.id} id={rostrRole.id} className="scroll-mt-24">
-          <RoleCard role={rostrRole} />
-        </div>
-      ),
-    });
-  }
-
-  // Chef De Party second
-  if (chefdepartyRole) {
-    sections.push({
-      id: chefdepartyRole.id,
-      navLabel: chefdepartyRole.navLabel,
-      category: chefdepartyRole.category,
-      node: (
-        <div key={chefdepartyRole.id} id={chefdepartyRole.id} className="scroll-mt-24">
-          <RoleCard role={chefdepartyRole} />
-        </div>
-      ),
-    });
-  }
-
-  // Courses card third
-  sections.push({
-    id: "courses",
-    navLabel: "AI Training",
-    category: "personal",
-    node: (
-      <div id="courses" className="scroll-mt-24">
-        <CoursesCard courses={courses} />
-      </div>
-    ),
-  });
+  const insertedGroups = new Set<string>();
 
   for (const role of experience) {
-    if (role.id === "rostr" || role.id === "chefdeparty") continue;
-
-    if (role.group === "selectquote") {
-      if (!sqInserted) {
-        sections.push({
-          id: "sq-supervisor",
-          navLabel: "SelectQuote",
-          category: "professional",
-          node: (
-            <CompanyGroup
-              key="selectquote"
-              company="SelectQuote Insurance Services"
-              roles={selectQuoteRoles}
-            />
-          ),
-        });
-        sqInserted = true;
-      }
+    if (role.group) {
+      if (insertedGroups.has(role.group)) continue;
+      insertedGroups.add(role.group);
+      const groupInfo = companyGroups[role.group];
+      sections.push({
+        id: role.id,
+        navLabel: groupInfo?.company ?? role.company,
+        category: role.category,
+        node: (
+          <CompanyGroup
+            company={groupInfo?.company ?? role.company}
+            description={groupInfo?.description}
+            roles={experience.filter((r) => r.group === role.group)}
+          />
+        ),
+      });
     } else {
       sections.push({
         id: role.id,
         navLabel: role.navLabel,
         category: role.category,
         node: (
-          <div key={role.id} id={role.id} className="scroll-mt-24">
+          <div id={role.id} className="scroll-mt-24">
             <RoleCard role={role} />
+          </div>
+        ),
+      });
+    }
+
+    if (role.id === COURSES_AFTER_ROLE_ID) {
+      sections.push({
+        id: "courses",
+        navLabel: "AI Training",
+        category: "personal",
+        node: (
+          <div id="courses" className="scroll-mt-24">
+            <CoursesCard courses={courses} />
           </div>
         ),
       });
